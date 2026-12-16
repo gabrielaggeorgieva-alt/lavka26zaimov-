@@ -1,16 +1,234 @@
 <!doctype html>
 <html lang="bg">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Лавка — Онлайн магазин</title><link rel="stylesheet" href="style.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лавка — Онлайн магазин</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header><div class="logo">ЛАВКА</div><nav><a>Начало</a><a>Продукти</a><a>Категории</a><a>За нас</a><a>Контакти</a></nav><button class="cart">🛒 Количка</button></header>
-<main>
-<section class="hero"><div><p class="eyebrow">ДОБРЕ ДОШЛИ В ЛАВКА</p><h1>Всичко необходимо<br>на едно място.</h1><p>Разгледайте нашите продукти и направете своята поръчка бързо и лесно.</p><button class="primary">Разгледай продуктите</button></div><div class="hero-card">🛍️<br><b>Качествени продукти</b><small>Бързо и удобно пазаруване</small></div></section>
-<section><h2>Популярни продукти</h2><div class="grid">
-<div class="product"><div class="pic">🥖</div><h3>Пресен хляб</h3><p>2.50 лв.</p><button>Добави</button></div>
-<div class="product"><div class="pic">🥛</div><h3>Прясно мляко</h3><p>3.20 лв.</p><button>Добави</button></div>
-<div class="product"><div class="pic">🍎</div><h3>Ябълки</h3><p>4.50 лв.</p><button>Добави</button></div>
-<div class="product"><div class="pic">🧀</div><h3>Бяло сирене</h3><p>8.90 лв.</p><button>Добави</button></div>
-</div></section>
-</main><footer>© 2026 Лавка — Онлайн магазин</footer>
-</body></html>
+  <header>
+    <a class="logo" href="#home" aria-label="Лавка начало">🛍️ ЛАВКА</a>
+    <nav aria-label="Основна навигация">
+      <a href="#home">Начало</a>
+      <a href="#categories">Категории</a>
+      <a href="#products">Продукти</a>
+      <a href="#about">За нас</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <button class="cart-button" type="button" onclick="openCart()" aria-label="Отвори количката">
+      🛒 Количка (<span id="count">0</span>)
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">ДОБРЕ ДОШЛИ В ЛАВКА</p>
+        <h1>Всичко необходимо на едно място.</h1>
+        <p class="hero-text">Намерете свежи и качественни продукти за дома си. Пазарувайте лесно и вижте поръчката си веднага в количката.</p>
+        <button class="primary" type="button" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">
+          Разгледай продуктите →
+        </button>
+      </div>
+      <div class="hero-card">
+        <span class="hero-emoji">🧺</span>
+        <b>Качествени продукти</b>
+        <small>Бързо и удобно пазаруване</small>
+      </div>
+    </section>
+
+    <section class="categories" id="categories">
+      <p class="section-kicker">Категории</p>
+      <h2>Какво търсите?</h2>
+      <div class="category-grid">
+        <button class="category active" type="button" data-category="Всички" onclick="filterProducts('Всички', this)">Всички</button>
+        <button class="category" type="button" data-category="Храни" onclick="filterProducts('Храни', this)">🍞 Храни</button>
+        <button class="category" type="button" data-category="Млечни" onclick="filterProducts('Млечни', this)">🥛 Млечни</button>
+        <button class="category" type="button" data-category="Плодове" onclick="filterProducts('Плодове', this)">🍎 Плодове</button>
+        <button class="category" type="button" data-category="Напитки" onclick="filterProducts('Напитки', this)">☕ Напитки</button>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <p class="section-kicker">Избрани за вас</p>
+      <div class="section-heading">
+        <h2>Популярни продукти</h2>
+        <span id="productCount">8 продукта</span>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="info-grid" id="about">
+      <article>
+        <span>🌿</span>
+        <h3>Свежи продукти</h3>
+        <p>Подбрани храни за всяко дневно хранене.</p>
+      </article>
+      <article>
+        <span>⚡</span>
+        <h3>Бърза поръчка</h3>
+        <p>Добавяйте продукти и променяйте количеството с едно натискане.</p>
+      </article>
+      <article id="contact">
+        <span>📞</span>
+        <h3>Подкрепа</h3>
+        <p>Свържете се с нас за въпроси относно поръчката.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>© 2026 Лавка — Онлайн магазин</footer>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="cart" id="cart" aria-label="Количка" aria-hidden="true">
+    <div class="cart-heading">
+      <h2>🛒 Твоята количка</h2>
+      <button class="close" type="button" onclick="closeCart()" aria-label="Затвори количката">✕</button>
+    </div>
+    <div id="cartItems"><p class="empty-cart">Количката е празна.</p></div>
+    <div class="total">Общо: <strong><span id="total">0.00</span> лв.</strong></div>
+    <button class="checkout" type="button" onclick="order()">Поръчай</button>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { name: 'Пресен хляб', price: 2.50, emoji: '🥖', category: 'Храни' },
+      { name: 'Прясно мляко', price: 3.20, emoji: '🥛', category: 'Млечни' },
+      { name: 'Ябълки', price: 4.50, emoji: '🍎', category: 'Плодове' },
+      { name: 'Бяло сирене', price: 8.90, emoji: '🧀', category: 'Млечни' },
+      { name: 'Круасан', price: 1.80, emoji: '🥐', category: 'Храни' },
+      { name: 'Банани', price: 3.30, emoji: '🍌', category: 'Плодове' },
+      { name: 'Кафе', price: 6.40, emoji: '☕', category: 'Напитки' },
+      { name: 'Сок от портокал', price: 4.20, emoji: '🧃', category: 'Напитки' }
+    ];
+
+    let cart = [];
+    let activeCategory = 'Всички';
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const visible = activeCategory === 'Всички'
+        ? products
+        : products.filter(product => product.category === activeCategory);
+
+      grid.innerHTML = visible.map(product => `
+        <article class="product">
+          <div class="pic">${product.emoji}</div>
+          <div class="product-meta">
+            <span>${product.category}</span>
+          </div>
+          <h3>${product.name}</h3>
+          <p class="price">${product.price.toFixed(2)} лв.</p>
+          <button class="add-button" type="button" onclick="addProduct('${product.name}', ${product.price})">
+            Добави в количката
+          </button>
+        </article>
+      `).join('');
+
+      document.getElementById('productCount').textContent =
+        `${visible.length} ${visible.length === 1 ? 'продукт' : 'продукта'}`;
+    }
+
+    function filterProducts(category, button) {
+      activeCategory = category;
+      document.querySelectorAll('.category').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      renderProducts();
+    }
+
+    function addProduct(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+      updateCart();
+      showToast(`${name} е добавен в количката`);
+    }
+
+    function changeQuantity(index, amount) {
+      cart[index].quantity += amount;
+      if (cart[index].quantity <= 0) cart.splice(index, 1);
+      updateCart();
+    }
+
+    function removeProduct(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      document.getElementById('count').textContent =
+        cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="empty-cart">Количката е празна.</p>';
+        document.getElementById('total').textContent = '0.00';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map((product, index) => {
+        const lineTotal = product.price * product.quantity;
+        total += lineTotal;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <strong>${product.name}</strong>
+              <span>${product.price.toFixed(2)} лв.</span>
+            </div>
+            <div class="quantity">
+              <button type="button" onclick="changeQuantity(${index}, -1)" aria-label="Намали">−</button>
+              <span>${product.quantity}</span>
+              <button type="button" onclick="changeQuantity(${index}, 1)" aria-label="Увеличи">+</button>
+            </div>
+            <button class="remove" type="button" onclick="removeProduct(${index})" aria-label="Премахни">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('total').textContent = total.toFixed(2);
+    }
+
+    function openCart() {
+      document.getElementById('cart').classList.add('show');
+      document.getElementById('overlay').classList.add('show');
+      document.getElementById('cart').setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCart() {
+      document.getElementById('cart').classList.remove('show');
+      document.getElementById('overlay').classList.remove('show');
+      document.getElementById('cart').setAttribute('aria-hidden', 'true');
+    }
+
+    function order() {
+      if (cart.length === 0) {
+        showToast('Количката е празна');
+        return;
+      }
+      showToast('Благодарим! Поръчката е приета');
+      cart = [];
+      updateCart();
+      closeCart();
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
