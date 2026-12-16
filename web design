@@ -1,1 +1,824 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Лавка — Онлайн магазин</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fffaf2;
+      color: #222;
+    }
+
+    /* HEADER */
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 6%;
+      background: white;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #222;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #e88917;
+    }
+
+    .cart-button {
+      border: none;
+      background: #222;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .cart-button:hover {
+      background: #e88917;
+    }
+
+    /* HERO */
+
+    .hero {
+      max-width: 1200px;
+      margin: auto;
+      min-height: 570px;
+
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 50px;
+      align-items: center;
+
+      padding: 70px 30px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: #ffe1b0;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 60px;
+      line-height: 1;
+      margin: 20px 0;
+    }
+
+    .hero-text {
+      font-size: 19px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .primary {
+      margin-top: 25px;
+      border: none;
+      background: #ef941f;
+      color: white;
+      padding: 15px 24px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .primary:hover {
+      background: #d97b0b;
+    }
+
+    .hero-card {
+      min-height: 360px;
+      background: #ffdda9;
+      border-radius: 30px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+      font-size: 90px;
+    }
+
+    .hero-card b {
+      font-size: 25px;
+      margin-top: 20px;
+    }
+
+    .hero-card small {
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    /* PRODUCTS */
+
+    .products {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 30px;
+    }
+
+    .products h2 {
+      font-size: 38px;
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+      transition: 0.2s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-image {
+      height: 180px;
+      background: #f3eee5;
+      border-radius: 14px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-size: 75px;
+    }
+
+    .product h3 {
+      margin: 17px 5px 8px;
+    }
+
+    .price {
+      margin: 0 5px 15px;
+      color: #e88815;
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    .add-button {
+      width: 100%;
+      padding: 12px;
+
+      border: none;
+      border-radius: 10px;
+
+      background: #222;
+      color: white;
+
+      cursor: pointer;
+    }
+
+    .add-button:hover {
+      background: #e88917;
+    }
+
+    /* INFO */
+
+    .info {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 30px;
+    }
+
+    .info h2 {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .info p {
+      max-width: 700px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 50px;
+    }
+
+    /* CART */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+
+      opacity: 0;
+      visibility: hidden;
+
+      transition: 0.3s;
+      z-index: 20;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart {
+      position: fixed;
+      right: -420px;
+      top: 0;
+
+      width: 400px;
+      max-width: 90%;
+      height: 100vh;
+
+      background: white;
+      padding: 30px;
+
+      box-shadow: -5px 0 30px rgba(0,0,0,0.2);
+
+      transition: 0.3s;
+      z-index: 21;
+
+      overflow-y: auto;
+    }
+
+    .cart.show {
+      right: 0;
+    }
+
+    .close {
+      float: right;
+      border: none;
+      background: #eee;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .cart h2 {
+      margin-top: 40px;
+      margin-bottom: 25px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .remove {
+      border: none;
+      background: #eee;
+      padding: 7px 10px;
+      cursor: pointer;
+      border-radius: 7px;
+    }
+
+    .total {
+      margin-top: 30px;
+      font-size: 20px;
+    }
+
+    .checkout {
+      width: 100%;
+      margin-top: 20px;
+
+      border: none;
+      background: #ef941f;
+      color: white;
+
+      padding: 15px;
+      border-radius: 10px;
+
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        font-size: 45px;
+      }
+    }
+
+    @media (max-width: 550px) {
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cart {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="logo">
+      🛍️ ЛАВКА
+    </div>
+
+    <nav>
+      <a href="#home">Начало</a>
+      <a href="#products">Продукти</a>
+      <a href="#about">За нас</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+
+    <button class="cart-button" onclick="openCart()">
+      🛒 Количка (<span id="count">0</span>)
+    </button>
+
+  </header>
+
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div>
+
+      <p class="eyebrow">
+        ДОБРЕ ДОШЛИ В ЛАВКА
+      </p>
+
+      <h1>
+        Всичко необходимо
+        на едно място.
+      </h1>
+
+      <p class="hero-text">
+        Разгледайте нашите продукти и направете
+        своята поръчка бързо и лесно.
+      </p>
+
+      <button class="primary" onclick="goProducts()">
+        Разгледай продуктите →
+      </button>
+
+    </div>
+
+
+    <div class="hero-card">
+
+      🛍️
+
+      <b>
+        Качествени продукти
+      </b>
+
+      <small>
+        Бързо и удобно пазаруване
+      </small>
+
+    </div>
+
+  </section>
+
+
+  <!-- PRODUCTS -->
+
+  <section class="products" id="products">
+
+    <h2>
+      Популярни продукти
+    </h2>
+
+    <div class="grid">
+
+
+      <div class="product">
+
+        <div class="product-image">
+          🥖
+        </div>
+
+        <h3>
+          Пресен хляб
+        </h3>
+
+        <p class="price">
+          2.50 лв.
+        </p>
+
+        <button
+          class="add-button"
+          onclick="addProduct('Пресен хляб', 2.50)"
+        >
+          Добави
+        </button>
+
+      </div>
+
+
+      <div class="product">
+
+        <div class="product-image">
+          🥛
+        </div>
+
+        <h3>
+          Прясно мляко
+        </h3>
+
+        <p class="price">
+          3.20 лв.
+        </p>
+
+        <button
+          class="add-button"
+          onclick="addProduct('Прясно мляко', 3.20)"
+        >
+          Добави
+        </button>
+
+      </div>
+
+
+      <div class="product">
+
+        <div class="product-image">
+          🍎
+        </div>
+
+        <h3>
+          Ябълки
+        </h3>
+
+        <p class="price">
+          4.50 лв.
+        </p>
+
+        <button
+          class="add-button"
+          onclick="addProduct('Ябълки', 4.50)"
+        >
+          Добави
+        </button>
+
+      </div>
+
+
+      <div class="product">
+
+        <div class="product-image">
+          🧀
+        </div>
+
+        <h3>
+          Бяло сирене
+        </h3>
+
+        <p class="price">
+          8.90 лв.
+        </p>
+
+        <button
+          class="add-button"
+          onclick="addProduct('Бяло сирене', 8.90)"
+        >
+          Добави
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section class="info" id="about">
+
+    <h2>
+      За нас
+    </h2>
+
+    <p>
+      Лавка е онлайн магазин за качествени продукти,
+      удобно пазаруване и бързи поръчки.
+    </p>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="info" id="contact">
+
+    <h2>
+      Контакти
+    </h2>
+
+    <p>
+      Свържете се с нас при въпроси относно вашата поръчка.
+    </p>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 Лавка — Онлайн магазин
+
+  </footer>
+
+
+  <!-- CART -->
+
+  <div
+    class="overlay"
+    id="overlay"
+    onclick="closeCart()"
+  ></div>
+
+
+  <div
+    class="cart"
+    id="cart"
+  >
+
+    <button
+      class="close"
+      onclick="closeCart()"
+    >
+      ✕
+    </button>
+
+    <h2>
+      🛒 Твоята количка
+    </h2>
+
+    <div id="cartItems">
+      <p>
+        Количката е празна.
+      </p>
+    </div>
+
+    <div class="total">
+
+      Общо:
+      <strong>
+        <span id="total">0.00</span> лв.
+      </strong>
+
+    </div>
+
+    <button
+      class="checkout"
+      onclick="order()"
+    >
+      Поръчай
+    </button>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    let cart = [];
+
+
+    function addProduct(name, price) {
+
+      cart.push({
+        name: name,
+        price: price
+      });
+
+      updateCart();
+
+      alert(
+        name + " е добавен в количката! 🛒"
+      );
+
+    }
+
+
+    function updateCart() {
+
+      document.getElementById("count").textContent =
+        cart.length;
+
+
+      const container =
+        document.getElementById("cartItems");
+
+
+      if (cart.length === 0) {
+
+        container.innerHTML =
+          "<p>Количката е празна.</p>";
+
+        document.getElementById("total").textContent =
+          "0.00";
+
+        return;
+      }
+
+
+      let total = 0;
+
+      container.innerHTML = "";
+
+
+      cart.forEach(function(product, index) {
+
+        total += product.price;
+
+
+        const item =
+          document.createElement("div");
+
+
+        item.className =
+          "cart-item";
+
+
+        item.innerHTML = `
+
+          <div>
+
+            <strong>
+              ${product.name}
+            </strong>
+
+            <br>
+
+            ${product.price.toFixed(2)} лв.
+
+          </div>
+
+          <button
+            class="remove"
+            onclick="removeProduct(${index})"
+          >
+            ✕
+          </button>
+
+        `;
+
+
+        container.appendChild(item);
+
+      });
+
+
+      document.getElementById("total").textContent =
+        total.toFixed(2);
+
+    }
+
+
+    function removeProduct(index) {
+
+      cart.splice(index, 1);
+
+      updateCart();
+
+    }
+
+
+    function openCart() {
+
+      document
+        .getElementById("cart")
+        .classList.add("show");
+
+      document
+        .getElementById("overlay")
+        .classList.add("show");
+
+    }
+
+
+    function closeCart() {
+
+      document
+        .getElementById("cart")
+        .classList.remove("show");
+
+      document
+        .getElementById("overlay")
+        .classList.remove("show");
+
+    }
+
+
+    function goProducts() {
+
+      document
+        .getElementById("products")
+        .scrollIntoView({
+          behavior: "smooth"
+        });
+
+    }
+
+
+    function order() {
+
+      if (cart.length === 0) {
+
+        alert(
+          "Количката е празна!"
+        );
+
+        return;
+
+      }
+
+
+      alert(
+        "Благодарим за поръчката! 🎉"
+      );
+
+
+      cart = [];
+
+      updateCart();
+
+      closeCart();
+
+    }
+
+  </script>
+
+</body>
+</html>
